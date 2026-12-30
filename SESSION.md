@@ -1,3 +1,48 @@
+# Redesign 2027 (branch `design-2027`)
+
+`master` is the live site; merge only after the owner approves the final design.
+
+**Decisions**
+- Plain HTML/CSS/JS + GSAP. Palette: shiny black, ice white, gray.
+- Fonts: Archivo (main), Lobster (logo, headings, script accents), JetBrains Mono (tech lines).
+
+**Progress**
+- [x] 2026-12-29: glass navbar with sliding pill, pinned hero where the photo moves inside the name on scroll (`design.css`, `design.js`). Waiting for browser check.
+- [x] 2026-12-29: fixed the MEGHRAJANI outline position, added moving clouds, removed all old sections from the page. Waiting for browser check.
+- [x] 2026-12-29: owner approved the hero. Built the Skills row (small glass cards on a gentle curve, auto-moving and draggable, no text, not pinned): 20 logos in `images/skills/` (Devicon, MIT), name on hover. Waiting for browser check.
+- [x] 2026-12-29: About section before Skills (word light-up, photo to colour, glass frame), Lobster font, smaller equal section gaps. Waiting for browser check.
+- [x] 2026-12-29: Hero name in Lobster; order is Hero, Skills, About; About uses the old text and the old 3D card fly-in, plus word-by-word text. Waiting for browser check.
+- [x] 2026-12-29: silver block behind the About photo. Projects: 8 glass folders (`projects.js`) open into a scroll/drag card deck; light images in `images/Projects/web/`. Waiting for browser check and more screenshots.
+- [x] 2026-12-29: owner approved the folder animation; folders made about 40% bigger with less empty space.
+- [x] 2026-12-29: folder names in Lobster, tech lines in JetBrains Mono. Experience & Education timeline with a curved line drawn on scroll. Svitch title is Junior Software Developer. Waiting for browser check.
+- [x] 2026-12-29: curved timeline replaced by ID badges swinging on a rope. Bigger, equal section gaps. New Services wheel (12 photo cards, `images/services/`, all CC0 from rawpixel, StockSnap and Wikimedia Commons). Waiting for browser check.
+- [x] 2026-12-29: owner rejected the rope badges; the original timeline is back in the new colours. Services photos replaced (Burst by Shopify free licence, CC0) with small screens that show each job. New numbers banner after Projects. Waiting for browser check and the owner's real design count.
+- [x] 2026-12-29: numbers banner is now shaped like a code tag with a live dot wave. Services use 3D objects (3dicons, CC0); old photos kept in `images/backup-services-photos/`. Realtime Apps card replaced by Full Stack Websites. Waiting for browser check.
+- [x] 2026-12-29: Services cards now mix photos, 3D objects on bold colours and drawn posters. Full 3D set kept in `images/backup-services-3d/`. Waiting for browser check.
+- [x] 2026-12-29: the timeline light goes out at the end and the line fades. Contact section: waiting for the owner to choose the 3D idea.
+- [x] 2026-12-29: `ideas.html` has 3 live demos for the Contact section (particles, liquid metal, globe), all own code with Three.js (test page, not part of the site). Services title is now "Built to Stand Out".
+- [x] 2026-12-29: `ideas.html` now starts with the "Living globe" (particle Earth that changes shape with the form, two crossing text rings, form close beside it). Waiting for the owner to approve it for Contact.
+- [x] 2026-12-29: Living globe polish: text rings centred on the globe, bigger form matched to its height, paper plane now flies only inside the Send button. Checked at 390, 1440 and 1920 px.
+- [x] 2026-12-29: Living globe form redone (wide and compact, Name and Email side by side, centred on the globe), faster text rings, folded paper plane with a loop in the Send button, and a test switch for site colours. Waiting for the owner to choose the colours.
+- [x] 2026-12-29: Contact section built (`contact.js`): silver globe that wakes up in colour, Three.js loads only near the section. Form saves to a Google Sheet through `contact-sheet.gs`; no EmailJS.
+- [x] 2026-12-29: link preview tags use `og-image.jpg` (1200x630, from the owner image), canonical address added, hero and About photos now webp.
+- [x] 2026-12-29: responsive check at 360, 390, 768, 844 landscape, 1024 and 1440 px; fixed contact form width, About photo position and the landscape hero.
+- [x] 2026-12-29: Skills removed from the menus (nothing is active there). "From Ideas to Reality" now has four rows (Idea, Planning, Design, Implementation) whose pictures open on scroll, with the numbers and dot wave at the end; images in `images/steps/` (3dicons and code photo, both free). Contact globe changes by itself between Earth, person, @ and chat.
+- [x] 2026-12-29: owner rejected the coloured rows in "From Ideas to Reality". `ideas.html` now has 3 new designs (website built on scroll, dots that change shape, glass layers); older contact demos moved to `ideas-contact.html`. Waiting for the owner to choose.
+- [x] 2026-12-29: Contact globe: mouse and hand cursor work only on the globe, much smaller mouse effect, shape changes no longer get stuck after a drag.
+- [x] 2026-12-29: owner rejected the 3 scroll designs and wants the "Our Specialization" row style of the reference. `ideas.html` now has that row design in 4 containers (open, glass, notched, growing steps) with real photos (Burst, free). Waiting for the owner to choose.
+- [x] 2026-12-29: owner chose D (growing steps); it is now in `index.html` (`.process`) in place of the coloured rows. One row open at a time, only Implementation open at the numbers, rolling digits, bigger outline title that fills on scroll, photos zoomed out.
+- [x] 2026-12-29: responsive round: hero info closer to the name, tighter About text, folders peek open at random, service wheel always turning and draggable, "Process" link in both menus (current section highlighted), `clamp()` sizes in Process, menu landings and refresh position tested.
+- [x] 2026-12-29: hero name, role and buttons can no longer overlap on any screen shape; refresh returns to the same spot of the same section (saved in sessionStorage, `design.js`).
+- [x] 2026-12-29: `contact-sheet.gs` now also emails the owner and sends the visitor a confirmation (contact details, preview image once the site is live). Tested with stand-ins, not yet with a real sheet.
+- [x] 2026-12-30: form connected to the live sheet script. LinkedIn link, Stimulus title and Password Checker tags updated.
+- [ ] Owner: add screenshots and LinkedIn post links in `projects.js`.
+- [x] 2026-12-30: test files deleted; complete old portfolio and original photos kept in `../Old_Portfolio_Design/`.
+- [ ] Owner: commit, merge `design-2027` into `master` and push.
+- [ ] More sections, one at a time after owner approval. `style.css`, `main.js` and `config.js` are not loaded now.
+
+---
+
 # Portfolio Review Session - 2026-10-22
 
 ## ✅ COMPLETED ACTIONS
