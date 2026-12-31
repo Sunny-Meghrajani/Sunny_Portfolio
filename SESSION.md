@@ -38,7 +38,8 @@
 - [x] 2026-12-30: form connected to the live sheet script. LinkedIn link, Stimulus title and Password Checker tags updated.
 - [ ] Owner: add screenshots and LinkedIn post links in `projects.js`.
 - [x] 2026-12-30: test files deleted; complete old portfolio and original photos kept in `../Old_Portfolio_Design/`.
-- [ ] Owner: commit, merge `design-2027` into `master` and push.
+- [x] 2026-12-30: new design merged into `master` and live; all files checked online. Old design: branch `old-design-backup` and `../Old_Portfolio_Design/`.
+- [x] 2026-12-31: Projects shows 6 folders with a View more / View less button; About photo flies in while it is on screen (all sizes).
 - [ ] More sections, one at a time after owner approval. `style.css`, `main.js` and `config.js` are not loaded now.
 
 ---

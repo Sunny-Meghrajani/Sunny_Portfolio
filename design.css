@@ -729,12 +729,38 @@ canvas {
 }
 
 .folder-grid {
+    --row-gap: 40px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 40px 36px;
+    gap: var(--row-gap) 36px;
     width: min(92%, 1240px);
     margin-inline: auto;
+}
+
+/* The other projects, opened by the button */
+.folder-more .folder-grid {
+    padding-top: var(--row-gap);
+}
+
+.folder-toggle {
+    display: block;
+    margin: clamp(28px, 3.6vw, 46px) auto 0;
+    cursor: pointer;
+}
+
+.folder-toggle[hidden] {
+    display: none;
+}
+
+.folder-toggle i {
+    margin-left: 8px;
+    font-size: 0.8em;
+    transition: transform 0.5s var(--ease);
+}
+
+.folder-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
 }
 
 .folder {
@@ -1833,7 +1859,8 @@ canvas {
 
 @media (max-width: 700px) {
     .folder-grid {
-        gap: 30px 16px;
+        --row-gap: 30px;
+        column-gap: 16px;
     }
 
     .folder {

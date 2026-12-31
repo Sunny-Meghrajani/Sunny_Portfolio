@@ -442,16 +442,29 @@
             scrub: 1
         }
     })
-        .from(".about-fly", { x: 500, rotationY: -60, scale: 0.5, opacity: 0, duration: 1 }, 0)
         .from(".about-label", { x: -60, opacity: 0, duration: 0.3 }, 0)
         .from(titleWords, { y: 80, rotation: 8, opacity: 0, stagger: 0.08, duration: 0.4 }, 0.05)
-        .from(bodyWords, { y: 26, opacity: 0, stagger: { amount: 0.5 }, duration: 0.3 }, 0.2)
-        .from(".about-block", { x: 0, y: 0, duration: 0.3 }, 0.8);
+        .from(bodyWords, { y: 26, opacity: 0, stagger: { amount: 0.5 }, duration: 0.3 }, 0.2);
+
+    // The photo follows its own place on screen, so its flight is always seen
+    const photo = document.querySelector(".about-photo");
+    gsap.timeline({
+        scrollTrigger: { trigger: photo, start: "top 92%", end: "center 52%", scrub: 0.8, invalidateOnRefresh: true }
+    })
+        .fromTo(".about-fly",
+            { x: () => Math.min(500, photo.offsetWidth * 1.1), rotationY: -60, scale: 0.5, opacity: 0 },
+            { x: 0, rotationY: 0, scale: 1, opacity: 1, duration: 1, ease: "sine.out" })
+        .fromTo(".about-block", { x: 0, y: 0 }, { x: 22, y: 22, duration: 0.25, ease: "power2.out" });
 })();
 
 // Projects: glass folders that open into a scrollable deck of cards
 (function () {
-    const grid = document.querySelector(".folder-grid");
+    const FIRST = 6;            // folders shown before "View more"
+    const section = document.getElementById("projects");
+    const more = section.querySelector(".folder-more");
+    const moreGrid = more.querySelector(".folder-grid");
+    const toggle = section.querySelector(".folder-toggle");
+    const grid = section.querySelector(".folder-grid");
     const viewer = document.querySelector(".viewer");
     const shade = viewer.querySelector(".viewer-shade");
     const deck = viewer.querySelector(".deck");
@@ -472,11 +485,12 @@
         image.src = src;
         image.alt = alt;
         image.draggable = false;
+        image.decoding = "async";
         return image;
     }
 
     // --- Folders ---
-    const folders = PROJECTS.map((project) => {
+    const folders = PROJECTS.map((project, i) => {
         const folder = make("button", "folder");
         folder.type = "button";
         const back = make("span", "folder-back");
@@ -493,12 +507,13 @@
         front.append(name);
         folder.append(back, fileBehind, fileFront, front);
         folder.addEventListener("click", () => open(project, folder));
-        grid.append(folder);
+        folder.querySelectorAll("img").forEach((image) => { image.loading = "lazy"; });
+        (i < FIRST ? grid : moreGrid).append(folder);
         return folder;
     });
 
     if (canMove && window.ScrollTrigger) {
-        gsap.from(folders, {
+        gsap.from(folders.slice(0, FIRST), {
             y: 90,
             scale: 0.8,
             rotation: (i) => [-8, 0, 8][i % 3],
@@ -511,6 +526,68 @@
         });
     }
 
+    // --- View more: the section grows and the other folders pop in ---
+    const extra = folders.slice(FIRST);
+
+    function showMore(open, animate) {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.firstElementChild.textContent = open ? "View less" : "View more";
+        try {
+            sessionStorage.setItem("more-projects", open ? "1" : "");
+        } catch { /* storage is blocked: a refresh just closes them */ }
+
+        const finish = () => {
+            more.hidden = !open;
+            more.style.cssText = "";
+            document.documentElement.style.overflowAnchor = "";
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+        };
+        stopMotion();
+        if (!animate || !canMove) {
+            finish();
+            return;
+        }
+
+        const from = more.hidden ? 0 : more.offsetHeight;
+        more.hidden = false;
+        more.style.cssText = "";
+        const full = more.offsetHeight;
+        more.style.overflow = "hidden";
+        document.documentElement.style.overflowAnchor = "none";
+        // While closing, the button stays under the finger instead of jumping up
+        const buttonTop = toggle.getBoundingClientRect().top;
+        gsap.fromTo(more, { height: from }, {
+            height: open ? full : 0,
+            duration: open ? 0.7 : 0.55,
+            ease: "power3.inOut",
+            onUpdate() {
+                if (!open) scrollBy({ top: toggle.getBoundingClientRect().top - buttonTop, behavior: "instant" });
+            },
+            onComplete: finish
+        });
+        if (open) {
+            gsap.fromTo(extra,
+                { y: 70, scale: 0.8, rotation: (i) => [-8, 0, 8][i % 3], opacity: 0 },
+                { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: "back.out(1.4)", stagger: 0.09, delay: 0.2, clearProps: "transform,opacity" });
+        }
+    }
+
+    function stopMotion() {
+        if (!window.gsap) return;
+        gsap.killTweensOf([more, ...extra]);
+        gsap.set(extra, { clearProps: "transform,opacity" });
+    }
+
+    if (extra.length) {
+        toggle.hidden = false;
+        toggle.addEventListener("click", () => showMore(toggle.getAttribute("aria-expanded") !== "true", true));
+        // After a refresh the section stays as the visitor left it
+        const visit = performance.getEntriesByType("navigation")[0];
+        try {
+            if (visit && visit.type !== "navigate" && sessionStorage.getItem("more-projects")) showMore(true, false);
+        } catch { /* nothing saved */ }
+    }
+
     // --- A random folder on screen opens a little, then closes, until one is used ---
     if (canMove) {
         let last = null;
@@ -521,7 +598,7 @@
                 const box = folder.getBoundingClientRect();
                 return folder !== last && box.top > 60 && box.bottom < innerHeight;
             });
-            const inUse = viewer.open || grid.querySelector(":hover, :focus-visible");
+            const inUse = viewer.open || section.querySelector(".folder:hover, .folder:focus-visible");
             if (free.length && !inUse) {
                 const folder = last = free[Math.floor(Math.random() * free.length)];
                 folder.classList.add("is-peek");
@@ -533,7 +610,7 @@
         new IntersectionObserver((entries) => {
             clearTimeout(timer);
             if (entries[entries.length - 1].isIntersecting) timer = setTimeout(peek, 1400);
-        }).observe(grid);
+        }).observe(section);
     }
 
     // --- Deck ---
